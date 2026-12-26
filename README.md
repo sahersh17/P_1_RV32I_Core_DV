@@ -45,6 +45,14 @@ python tb/verify_external.py --arch-test build/riscv-arch-test
 
 The runner executes the complete pinned `rv32i_m/I` source directory on both cores and compares the full signature for every ELF with Spike. A separate retirement scoreboard checks the bare-metal demo and eight reproducible randomized ELF programs. The four cocotb unit checks cover the ALU, register file, immediate extraction, and decoder. Use `--units-only` to run them by themselves.
 
+## Pipeline waveform
+
+![GTKWave trace showing EX/MEM forwarding on both operands and a load-use hazard in the RV32I pipeline](docs/images/rv32i-forwarding-load-use.png)
+
+*Directed RV32I pipeline simulation showing EX/MEM forwarding to both operands and a load-use hazard alongside the instruction retirement trace.*
+
+`forward_mem_a` and `forward_mem_b` assert on different cycles, showing that the execute stage can take a recent result directly from EX/MEM for either operand. When `load_use` asserts at 85 ps in this simulation trace, the hazard logic stalls the dependent instruction for one cycle because its load result is still pending. The `retire_*` signals show older instructions continuing to retire while the dependent instruction waits.
+
 ## Verification status
 
 | Check | Result |
