@@ -53,6 +53,10 @@ The runner executes the complete pinned `rv32i_m/I` source directory on both cor
 
 `forward_mem_a` and `forward_mem_b` assert on different cycles, showing that the execute stage can take a recent result directly from EX/MEM for either operand. When `load_use` asserts at 85 ps in this simulation trace, the hazard logic stalls the dependent instruction for one cycle because its load result is still pending. The `retire_*` signals show older instructions continuing to retire while the dependent instruction waits.
 
+![PowerShell output showing the passing RV32I pipeline regression and coverage results](docs/images/rv32i-regression-pass.png)
+
+*Verilator regression for the five-stage RV32I core. All 12 directed and 2,000 constrained-random programs matched the Python ISA model. The run exercised 47/47 tracked instruction types and all 10 pipeline coverage bins.*
+
 ## Verification status
 
 | Check | Result |
